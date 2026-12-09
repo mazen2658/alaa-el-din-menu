@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كبابجي ومشويات علاء الدين | Alaa El Din Grill — 阿拉丁埃及炭烤餐厅</title>
+  <meta name="description" content="Interactive trilingual QR menu (Arabic / English / 中文) for Alaa El Din Kebabji & Grills in Sheraton El Matar, Cairo. Rub the Magic Lamp, build a bilingual Waiter Card, and create your Cairo Souvenir Postcard!" />
+
+  <!-- Multilingual Google Fonts: Arabic (Cairo/Amiri), English (Playfair/Plus Jakarta Sans), Simplified Chinese (Noto Serif/Sans SC) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ======================================================================
+       STICKY TOP BAR
+       ====================================================================== -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand" aria-label="Alaa El Din Home">
+        <span class="brand-crest" aria-hidden="true">
+          <!-- Custom Magic Lamp SVG -->
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 14c1.5 2.5 4.5 4 8 4 3.5 0 6-1.8 7-4.5l2-1.5-2.5-.5c-1.5-1.5-3.8-2.5-6.5-2.5-2.2 0-4.2.8-5.5 2L3 9.5 2 11l3 3Z"/>
+            <path d="M9 18v2h8v-2"/>
+            <path d="M12 6c0-1.5 1.5-2 1.5-3.5"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" id="brandName">كبابجي ومشويات علاء الدين</span>
+          <span class="brand-sub" id="brandSub">شيراتون المطار • القاهرة</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#magic-lamp" data-i18n="navLamp">المصباح السحري</a>
+        <a href="#menu" data-i18n="navMenu">المنيو</a>
+        <a href="#cairo-guide" data-i18n="navGuide">دليل الزوار</a>
+        <a href="#souvenir" data-i18n="navSouvenir">بطاقة الذكرى</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="lang-switcher" role="group" aria-label="Language Selector">
+          <button type="button" class="lang-btn active" data-lang="ar">العربية</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh">中文</button>
+        </div>
+        <button type="button" class="icon-pill-btn" id="topCartBtn" aria-label="Open Order Tray">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 11h18l-2 9H5l-2-9Z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+          </svg>
+          <span class="cart-badge" id="topCartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ====================================================================
+         HERO SECTION
+         ==================================================================== -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <div>
+          <div class="hero-badges">
+            <span class="hero-badge halal">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+              <span data-i18n="badgeHalal">حلال ١٠٠٪</span>
+            </span>
+            <span class="hero-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span data-i18n="badgeNearAirport">شيراتون المطار • بجوار راديسون بلو</span>
+            </span>
+          </div>
+
+          <p class="hero-eyebrow" data-i18n="heroEyebrow">مرحباً بك في عالم النكهات المصرية الأصيلة</p>
+          <h1 class="hero-title" data-i18n="heroTitle">مذاق المشويات الملكية بلمسة علاء الدين</h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle"></p>
+
+          <div class="hero-ctas">
+            <a href="#magic-lamp" class="btn btn-gold">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M12 3l1.9 5.8L20 10.7l-5 3.6 1.9 5.7-4.9-3.6-4.9 3.6 1.9-5.7-5-3.6 6.1-1.9L12 3Z"/>
+              </svg>
+              <span data-i18n="ctaRubLamp">افرك المصباح السحري</span>
+            </a>
+            <a href="#menu" class="btn btn-glass">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h10"/>
+              </svg>
+              <span data-i18n="ctaExploreMenu">تصفح المنيو التفاعلي</span>
+            </a>
+          </div>
+
+          <div class="tour-banner">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/>
+            </svg>
+            <span data-i18n="tourBanner"></span>
+          </div>
+        </div>
+
+        <!-- Hero Signature Spotlight Card -->
+        <aside class="hero-feature-card" id="heroSpotlight">
+          <div class="hero-feature-img-wrap">
+            <img src="assets/images/dish-aladdin-platter.jpg" alt="Alaa El Din Royal Platter" id="spotlightImg" />
+            <span class="hero-price-ribbon" id="spotlightPrice">495 EGP</span>
+          </div>
+          <div class="hero-meta-row">
+            <div>
+              <h2 class="hero-meta-title" id="spotlightTitle">طبق علاء الدين السحري</h2>
+              <p class="hero-meta-sub" id="spotlightSub">كباب • كفتة • شيش • حواوشي • ورق عنب</p>
+            </div>
+            <button type="button" class="btn btn-gold btn-sm" id="spotlightAddBtn">+ <span data-i18n="addToTray">أضف</span></button>
+          </div>
+        </aside>
+      </div>
+      <div class="hero-arch-divider" aria-hidden="true"></div>
+    </section>
+
+    <!-- ====================================================================
+         FEATURE 1: RUB THE MAGIC LAMP — INTERACTIVE GENIE RECOMMENDER
+         ==================================================================== -->
+    <section class="section lamp-section" id="magic-lamp">
+      <div class="container">
+        <div class="lamp-palace-card">
+          <div class="lamp-grid">
+            <!-- Interactive Rubbing Stage -->
+            <div class="lamp-stage" id="lampStage">
+              <div class="sparkle-layer" id="sparkleLayer" aria-hidden="true"></div>
+              <div class="lamp-rub-zone" id="lampRubZone" role="button" tabindex="0" aria-label="Rub or click the Magic Lamp to summon Chef Genie">
+                <svg class="lamp-ring-svg" viewBox="0 0 210 210" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#F7D783"/>
+                      <stop offset="50%" stop-color="#29B8BC"/>
+                      <stop offset="100%" stop-color="#D49B2A"/>
+                    </linearGradient>
+                  </defs>
+                  <circle class="lamp-ring-bg" cx="105" cy="105" r="96"></circle>
+                  <circle class="lamp-ring-fill" id="lampRingFill" cx="105" cy="105" r="96"></circle>
+                </svg>
+                <img src="assets/images/magic-lamp-genie.svg" alt="Aladdin Magic Lamp & Chef Genie" class="lamp-artwork" id="lampArtwork" />
+              </div>
+              <div class="lamp-meter-label" id="lampStatusText" data-i18n="lampHint"></div>
+              <button type="button" class="btn btn-gold btn-sm" id="summonGenieBtn" style="margin-top: 12px;">
+                <span data-i18n="lampSummonBtn">استدعاء الجني فوراً</span>
+              </button>
+            </div>
+
+            <!-- Wish Controls & Genie Recommendation Output -->
+            <div class="lamp-controls-panel">
+              <span class="section-eyebrow" style="background: rgba(232,184,75,0.16); color: var(--gold-300); border-color: rgba(232,184,75,0.35);" data-i18n="lampSectionEyebrow"></span>
+              <h2 data-i18n="lampSectionTitle"></h2>
+              <p data-i18n="lampSectionDesc"></p>
+
+              <p style="font-weight:700; color: var(--gold-300); margin-bottom:10px;" data-i18n="lampChooseMood"></p>
+              <div class="mood-pills" id="moodPills" role="radiogroup" aria-label="Dining Mood">
+                <button type="button" class="mood-pill active" data-mood="first" data-i18n="moodFirst"></button>
+                <button type="button" class="mood-pill" data-mood="group" data-i18n="moodGroup"></button>
+                <button type="button" class="mood-pill" data-mood="meat" data-i18n="moodMeat"></button>
+                <button type="button" class="mood-pill" data-mood="chicken" data-i18n="moodChicken"></button>
+                <button type="button" class="mood-pill" data-mood="surprise" data-i18n="moodSurprise"></button>
+              </div>
+
+              <div class="genie-result-box" id="genieResultBox" hidden>
+                <p class="genie-speech" id="genieSpeech"></p>
+                <div class="genie-combo-list" id="genieComboList"></div>
+                <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+                  <button type="button" class="btn btn-gold btn-sm" id="addGenieComboBtn" data-i18n="genieAddCombo"></button>
+                  <button type="button" class="btn btn-glass btn-sm" id="anotherWishBtn" data-i18n="genieTryAgain"></button>
+                </div>
+                <div class="golden-ticket" id="goldenTicketBox">
+                  <div>
+                    <div class="golden-ticket-title" data-i18n="genieTicketTitle"></div>
+                    <p class="golden-ticket-text" id="goldenTicketText"></p>
+                  </div>
+                  <span class="golden-ticket-code" id="goldenTicketCode">GENIE-TEA</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FEATURE 2: LIVE DYNAMIC TRILINGUAL MENU
+         ==================================================================== -->
+    <section class="section" id="menu">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="menuEyebrow"></span>
+          <h2 class="section-title" data-i18n="menuTitle"></h2>
+        </div>
+
+        <div class="menu-toolbar">
+          <div class="search-filter-row">
+            <div class="search-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+              </svg>
+              <input type="search" class="search-input" id="menuSearchInput" autocomplete="off" />
+            </div>
+            <div class="filter-pills" id="tagFilters">
+              <button type="button" class="filter-chip active" data-tag="all" data-i18n="filterAll"></button>
+              <button type="button" class="filter-chip" data-tag="bestseller" data-i18n="filterBestseller"></button>
+              <button type="button" class="filter-chip" data-tag="tour-fav" data-i18n="filterTour"></button>
+              <button type="button" class="filter-chip" data-tag="lamb" data-i18n="filterLamb"></button>
+              <button type="button" class="filter-chip" data-tag="chicken" data-i18n="filterChicken"></button>
+              <button type="button" class="filter-chip" data-tag="classic" data-i18n="filterClassic"></button>
+            </div>
+          </div>
+          <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Menu Categories"></div>
+        </div>
+
+        <div class="currency-strip">
+          <span data-i18n="currencyNote"></span>
+          <strong id="ratePreviewLabel">100 EGP ≈ ¥14.5 / $2.0</strong>
+        </div>
+
+        <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FEATURE 3: CAIRO HOSPITALITY PHRASEBOOK (TAP TO HEAR ARABIC!)
+         ==================================================================== -->
+    <section class="section guide-section" id="cairo-guide">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="guideEyebrow"></span>
+          <h2 class="section-title" data-i18n="guideTitle"></h2>
+          <p class="section-desc" data-i18n="guideSubtitle"></p>
+        </div>
+        <div class="phrase-grid" id="phraseGrid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FEATURE 4: SOUVENIR POSTCARD STUDIO & GOOGLE REVIEW BOOSTER
+         ==================================================================== -->
+    <section class="section" id="souvenir">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="souvenirEyebrow"></span>
+          <h2 class="section-title" data-i18n="souvenirTitle"></h2>
+          <p class="section-desc" data-i18n="souvenirDesc"></p>
+        </div>
+
+        <div class="souvenir-grid">
+          <!-- Postcard Studio -->
+          <div class="studio-card">
+            <div class="studio-layout">
+              <div class="canvas-wrap">
+                <canvas id="postcardCanvas" width="720" height="900" aria-label="Cairo Souvenir Postcard Preview"></canvas>
+              </div>
+              <div>
+                <div class="form-group">
+                  <label class="form-label" for="guestNameInput" data-i18n="yourNameLabel"></label>
+                  <input type="text" class="form-control" id="guestNameInput" maxlength="28" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="stampSelect" data-i18n="stampLabel"></label>
+                  <select class="form-control" id="stampSelect">
+                    <option value="1" data-i18n="stamp1"></option>
+                    <option value="2" data-i18n="stamp2"></option>
+                    <option value="3" data-i18n="stamp3"></option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="themeSelect" data-i18n="styleLabel"></label>
+                  <select class="form-control" id="themeSelect">
+                    <option value="midnight" data-i18n="styleMidnight"></option>
+                    <option value="ember" data-i18n="styleEmber"></option>
+                  </select>
+                </div>
+                <button type="button" class="btn btn-gold" id="downloadPostcardBtn" style="width:100%;">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                  </svg>
+                  <span data-i18n="downloadCard"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5-Star Google Review Booster -->
+          <div class="review-card">
+            <div class="review-stars" aria-label="5 out of 5 stars">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1L12 2z"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1L12 2z"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1L12 2z"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1L12 2z"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1L12 2z"/></svg>
+            </div>
+            <h3 data-i18n="reviewTitle"></h3>
+            <p data-i18n="reviewDesc"></p>
+
+            <div style="font-size:0.82rem; font-weight:700; color: var(--gold-300);" data-i18n="reviewQuickCopy"></div>
+            <div class="review-samples" id="reviewSamples"></div>
+
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-gold" id="googleReviewBtn" style="width:100%;">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1L12 2z"/>
+              </svg>
+              <span data-i18n="reviewBtn"></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER & OWNER ADMIN TRIGGER
+       ====================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-title" id="footerName">كبابجي ومشويات علاء الدين</h3>
+          <p id="footerTagline" style="margin:0 0 10px;"></p>
+          <p id="footerAddress" style="margin:0 0 6px; font-size:0.9rem;"></p>
+          <p id="footerHours" style="margin:0; font-size:0.9rem; color: var(--gold-300); font-weight:700;"></p>
+        </div>
+
+        <div>
+          <strong style="color: var(--gold-300);" data-i18n="callUs"></strong>
+          <div class="phone-chips" id="footerPhones"></div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm" id="footerMapsBtn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span data-i18n="directions"></span>
+          </a>
+          <button type="button" class="btn btn-dark btn-sm" id="openAdminBtn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span data-i18n="adminBtn"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 كبابجي ومشويات علاء الدين — شيراتون المطار، القاهرة</span>
+        <span>AR • EN • 中文 Smart QR Experience</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       FLOATING MAGIC CARPET TRAY BAR
+       ====================================================================== -->
+  <div class="floating-tray" id="floatingTray" hidden>
+    <div class="floating-tray-info">
+      <span class="floating-tray-count" id="floatingTrayCount">0 items</span>
+      <span class="floating-tray-total" id="floatingTrayTotal">0 EGP</span>
+    </div>
+    <button type="button" class="btn btn-gold btn-sm" id="openTrayBtn" data-i18n="viewTray"></button>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 1: DISH DETAIL & CULTURAL STORY
+       ====================================================================== -->
+  <div class="modal-backdrop" id="dishModal" hidden role="dialog" aria-modal="true" aria-labelledby="dishModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="dishModalTitle"></h3>
+        <button type="button" class="close-btn" data-close="dishModal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="dishModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 2: MAGIC CARPET TRAY (ORDER BUILDER)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="trayModal" hidden role="dialog" aria-modal="true" aria-labelledby="trayModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="trayModalTitle" data-i18n="trayTitle"></h3>
+        <button type="button" class="close-btn" data-close="trayModal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="trayModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 3: GIANT BILINGUAL "SHOW TO WAITER" CARD
+       ====================================================================== -->
+  <div class="modal-backdrop" id="waiterModal" hidden role="dialog" aria-modal="true" aria-labelledby="waiterModalTitle">
+    <div class="modal-card waiter-card-shell">
+      <div class="waiter-banner">
+        <h3 style="margin:0; font-size:1.3rem;" id="waiterModalTitle" data-i18n="waiterCardTitle"></h3>
+        <p style="margin:6px 0 0; font-size:0.86rem; color:rgba(255,253,247,0.8);" data-i18n="waiterCardHint"></p>
+        <div class="waiter-table-pill" id="waiterTableDisplay" hidden></div>
+      </div>
+      <div class="modal-body" id="waiterModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 4: OWNER ADMIN PIN GATE
+       ====================================================================== -->
+  <div class="modal-backdrop" id="pinModal" hidden role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+    <div class="modal-card" style="max-width:420px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="pinModalTitle">🔐 الإدارة | Owner Admin</h3>
+        <button type="button" class="close-btn" data-close="pinModal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-top:0; font-size:0.9rem; color:var(--ink-700);">
+          أدخل رمز الدخول للتحكم في الأسعار والأصناف وكود الـ QR.<br />
+          <small style="color:var(--turquoise-500); font-weight:700;">Demo PIN: 1234 (changeable inside Settings)</small>
+        </p>
+        <form id="pinForm">
+          <div class="form-group">
+            <label class="form-label" for="adminPinInput">PIN Code</label>
+            <input type="password" inputmode="numeric" maxlength="8" class="form-control" id="adminPinInput" placeholder="••••" required />
+          </div>
+          <p id="pinError" style="color:var(--ember-600); font-size:0.86rem; font-weight:700; margin:0 0 12px;" hidden></p>
+          <button type="submit" class="btn btn-dark" style="width:100%;">دخول للوحة التحكم • Unlock Admin</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 5: FULL OWNER ADMIN DASHBOARD
+       ====================================================================== -->
+  <div class="modal-backdrop" id="adminModal" hidden role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal-card wide">
+      <div class="modal-header">
+        <h3 class="modal-title" id="adminModalTitle">لوحة تحكم كبابجي علاء الدين • Owner Admin</h3>
+        <button type="button" class="close-btn" data-close="adminModal" aria-label="Close">×</button>
+      </div>
+      <div class="admin-tabs" id="adminTabs">
+        <button type="button" class="admin-tab active" data-tab="dishes">الأصناف والأسعار (Menu)</button>
+        <button type="button" class="admin-tab" data-tab="settings">الإعدادات والعروض (Settings)</button>
+        <button type="button" class="admin-tab" data-tab="qr">كود QR والطباعة (Table QR)</button>
+        <button type="button" class="admin-tab" data-tab="pitch">النسخ الاحتياطي والعرض (Backup & Pitch)</button>
+      </div>
+      <div class="modal-body" id="adminBody"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 6: ADD / EDIT DISH MODAL (INSIDE ADMIN)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="dishEditorModal" hidden role="dialog" aria-modal="true" aria-labelledby="dishEditorTitle">
+    <div class="modal-card" style="max-width:680px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="dishEditorTitle">تعديل / إضافة صنف • Edit Dish</h3>
+        <button type="button" class="close-btn" data-close="dishEditorModal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="dishEditorBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="qr.js"></script>
+  <script src="app.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

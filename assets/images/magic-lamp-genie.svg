@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Aladdin Magic Lamp with Swirling Genie Smoke">
+  <defs>
+    <radialGradient id="bgNight" cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#1E3570"/>
+      <stop offset="55%" stop-color="#0E1736"/>
+      <stop offset="100%" stop-color="#070B1A"/>
+    </radialGradient>
+    <radialGradient id="genieGlow" cx="50%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.85"/>
+      <stop offset="45%" stop-color="#14969A" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#14969A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lampGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF0B8"/>
+      <stop offset="30%" stop-color="#F2C96B"/>
+      <stop offset="68%" stop-color="#C98A1C"/>
+      <stop offset="100%" stop-color="#7B4F08"/>
+    </linearGradient>
+    <linearGradient id="lampHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9DC" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#E8B84B" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="smokeGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#F7D783" stop-opacity="0.92"/>
+      <stop offset="40%" stop-color="#29B8BC" stop-opacity="0.88"/>
+      <stop offset="85%" stop-color="#5EEAD4" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#A7F3D0" stop-opacity="0.1"/>
+    </linearGradient>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Night Sky Background -->
+  <rect width="400" height="400" fill="url(#bgNight)"/>
+
+  <!-- Subtle Moorish Halo Arch -->
+  <circle cx="200" cy="200" r="176" fill="none" stroke="#E8B84B" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="6 8"/>
+  <circle cx="200" cy="170" r="135" fill="url(#genieGlow)"/>
+
+  <!-- Swirling Magical Turquoise & Gold Smoke Rising from Lamp Spout -->
+  <g filter="url(#softGlow)">
+    <path d="M98 228 C76 196, 86 156, 134 134 C162 121, 152 88, 198 68 C246 48, 304 82, 286 132 C272 170, 224 166, 206 146 C188 126, 224 106, 240 120 C250 130, 232 146, 212 138"
+          fill="none" stroke="url(#smokeGrad)" stroke-width="26" stroke-linecap="round"/>
+    <path d="M98 228 C82 198, 102 162, 154 148 C196 136, 194 98, 228 84 C258 72, 282 98, 266 122"
+          fill="none" stroke="#FFF4C7" stroke-opacity="0.65" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Friendly Stylized Egyptian Tarboush (Fez) Floating in the Magic Mist -->
+  <g transform="translate(205, 88) rotate(-10)">
+    <path d="M-24 22 L-18 -14 Q0 -20 18 -14 L24 22 Q0 28 -24 22 Z" fill="#C83226" stroke="#F7D783" stroke-width="2.5"/>
+    <path d="M0 -17 Q14 -20 22 -4 L26 12" fill="none" stroke="#0B1026" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="26" cy="14" r="4" fill="#F7D783"/>
+    <!-- Chef's smiling sparkle emblem inside mist -->
+    <circle cx="-10" cy="38" r="3.5" fill="#FFF9DC"/>
+    <circle cx="10" cy="38" r="3.5" fill="#FFF9DC"/>
+    <path d="M-12 48 Q0 58 12 48" fill="none" stroke="#FFF9DC" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Sparkling Stars -->
+  <g fill="#FFF2B2" filter="url(#softGlow)">
+    <path d="M96 92 l4 11 l11 4 l-11 4 l-4 11 l-4-11 l-11-4 l11-4z"/>
+    <path d="M312 114 l3 9 l9 3 l-9 3 l-3 9 l-3-9 l-9-3 l9-3z"/>
+    <path d="M300 212 l2.5 7 l7 2.5 l-7 2.5 l-2.5 7 l-2.5-7 l-7-2.5 l7-2.5z"/>
+    <circle cx="136" cy="70" r="3"/>
+    <circle cx="272" cy="64" r="3.5"/>
+    <circle cx="72" cy="176" r="2.5"/>
+    <circle cx="332" cy="164" r="3"/>
+  </g>
+
+  <!-- Shadow beneath Lamp -->
+  <ellipse cx="206" cy="322" rx="108" ry="16" fill="#040712" fill-opacity="0.72"/>
+
+  <!-- Ornate Antique Brass Magic Lamp -->
+  <g>
+    <!-- Pedestal Base -->
+    <path d="M168 310 C176 296, 186 292, 198 292 C210 292, 220 296, 228 310 C236 318, 248 318, 250 324 L146 324 C148 318, 160 318, 168 310 Z"
+          fill="url(#lampGold)" stroke="#684106" stroke-width="2"/>
+    <!-- Elegant Handle Loop (right side) -->
+    <path d="M266 244 C312 216, 336 254, 306 286 C290 302, 266 294, 256 282"
+          fill="none" stroke="url(#lampGold)" stroke-width="15" stroke-linecap="round"/>
+    <path d="M268 244 C308 222, 326 254, 302 280"
+          fill="none" stroke="#FFF4C2" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/>
+    <!-- Lamp Main Body & Elongated Curved Spout (left side) -->
+    <path d="M84 226 C92 218, 108 222, 128 238 C144 250, 158 240, 174 234 C194 226, 226 226, 248 236 C268 245, 282 258, 276 276 C269 294, 238 302, 198 302 C154 302, 126 288, 110 264 C100 248, 90 236, 84 226 Z"
+          fill="url(#lampGold)" stroke="#6D4407" stroke-width="2.2"/>
+    <!-- Decorative Engraved Gold Band on Belly -->
+    <path d="M132 266 Q198 286 266 266" fill="none" stroke="#7A4B06" stroke-width="3.5" stroke-opacity="0.6"/>
+    <path d="M138 274 Q198 292 260 274" fill="none" stroke="#FFF3BF" stroke-width="2" stroke-opacity="0.7" stroke-dasharray="5 5"/>
+    <!-- Specular Shine -->
+    <ellipse cx="198" cy="252" rx="52" ry="11" fill="url(#lampHighlight)"/>
+    <!-- Ornate Lid & Finial Knob -->
+    <path d="M168 234 Q198 206 228 234 Z" fill="url(#lampGold)" stroke="#6D4407" stroke-width="2"/>
+    <circle cx="198" cy="206" r="8" fill="#FFF0B8" stroke="#8A5A0A" stroke-width="2"/>
+    <!-- Glowing Spout Tip -->
+    <circle cx="94" cy="226" r="9" fill="#5EEAD4" fill-opacity="0.55" filter="url(#softGlow)"/>
+  </g>
+</svg>
