@@ -519,19 +519,19 @@
           seenSections.add(entry.target.id);
           if (entry.target.id === 'menu') {
             pop('abu', LINES.abuClick[0], { duration: 4800 });
-          } else if (entry.target.id === 'souvenir') {
-            pop('aladdin', LINES.postcardYay, { duration: 4800 });
+          } else if (entry.target.id === 'showcase') {
+            pop('aladdin', LINES.aladdinClick, { duration: 4800 });
           }
         });
-      }, { threshold: 0.25 });
+      }, { threshold: 0.22 });
       const menuEl = document.getElementById('menu');
-      const souvEl = document.getElementById('souvenir');
+      const showEl = document.getElementById('showcase');
       if (menuEl) obs.observe(menuEl);
-      if (souvEl) obs.observe(souvEl);
+      if (showEl) obs.observe(showEl);
     }
 
     // Hero "Rub the Magic Lamp" CTA also bursts the Genie out dramatically!
-    const heroLampCta = document.querySelector('a[href="#magic-lamp"].btn-gold');
+    const heroLampCta = document.querySelector('a[href="#magic-lamp"]');
     if (heroLampCta) {
       heroLampCta.addEventListener('click', () => {
         setTimeout(() => {

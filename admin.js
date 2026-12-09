@@ -168,7 +168,7 @@
     const existing = dishId ? window.AlaaApp.state.menu.find(d => d.id === dishId) : null;
     const d = existing || {
       id: 'dish-' + Date.now(),
-      category: 'grills',
+      category: 'kebab',
       price: 150,
       available: true,
       featured: false,
