@@ -1879,7 +1879,7 @@ button { cursor: pointer; }
 .peeker-stage[data-spot="peek-bottom-left"] {
   left: 10px;
   right: auto;
-  bottom: 84px;
+  bottom: 154px;
   flex-direction: column;
   align-items: flex-start;
   direction: ltr;
@@ -1901,7 +1901,7 @@ button { cursor: pointer; }
 .peeker-stage[data-spot="peek-bottom-right"] {
   right: 10px;
   left: auto;
-  bottom: 84px;
+  bottom: 154px;
   flex-direction: column;
   align-items: flex-end;
   direction: ltr;
