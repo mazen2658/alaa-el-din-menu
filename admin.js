@@ -415,7 +415,10 @@
 
   /* -------------------- TAB 3: LIVE QR CODE & PRINTABLE TABLE TENT -------------------- */
   function renderQrTab(body) {
-    const baseUrl = window.location.href.split('?')[0].split('#')[0];
+    const LIVE_PUBLIC_URL = 'https://mazen2658.github.io/alaa-el-din-menu/';
+    const currentBase = window.location.href.split('?')[0].split('#')[0];
+    const isLocal = /^file:|localhost|127\.0\.0\.1/i.test(currentBase);
+    const baseUrl = isLocal ? LIVE_PUBLIC_URL : currentBase;
     const targetUrl = qrLangMode === 'zh' ? `${baseUrl}?lang=zh`
                     : qrLangMode === 'en' ? `${baseUrl}?lang=en`
                     : baseUrl;
