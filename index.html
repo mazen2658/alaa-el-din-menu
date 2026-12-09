@@ -104,8 +104,9 @@
           </div>
         </div>
 
-        <!-- Hero Signature Spotlight Card -->
+        <!-- Hero Signature Spotlight Card + Floating Aladdin on Magic Carpet -->
         <aside class="hero-feature-card" id="heroSpotlight">
+          <button type="button" class="hero-aladdin-badge" id="heroAladdinBadge" aria-label="Tap Aladdin on his Magic Carpet"></button>
           <div class="hero-feature-img-wrap">
             <img src="assets/images/dish-aladdin-platter.jpg" alt="Alaa El Din Royal Platter" id="spotlightImg" />
             <span class="hero-price-ribbon" id="spotlightPrice">495 EGP</span>
@@ -145,6 +146,7 @@
                   <circle class="lamp-ring-fill" id="lampRingFill" cx="105" cy="105" r="96"></circle>
                 </svg>
                 <img src="assets/images/magic-lamp-genie.svg" alt="Aladdin Magic Lamp & Chef Genie" class="lamp-artwork" id="lampArtwork" />
+                <div class="lamp-genie-burst" id="lampGenieBurst" hidden></div>
               </div>
               <div class="lamp-meter-label" id="lampStatusText" data-i18n="lampHint"></div>
               <button type="button" class="btn btn-gold btn-sm" id="summonGenieBtn" style="margin-top: 12px;">
@@ -193,9 +195,13 @@
          ==================================================================== -->
     <section class="section" id="menu">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header menu-header-with-abu">
           <span class="section-eyebrow" data-i18n="menuEyebrow"></span>
           <h2 class="section-title" data-i18n="menuTitle"></h2>
+          <button type="button" class="abu-mascot-btn" aria-label="Tap Abu the Monkey for a secret Cairo food tip">
+            <span id="menuAbuMascot"></span>
+            <span data-i18n="abuPrompt">اضغط على «أبو» لسر الأكل المصري!</span>
+          </button>
         </div>
 
         <div class="menu-toolbar">
@@ -233,6 +239,7 @@
     <section class="section guide-section" id="cairo-guide">
       <div class="container">
         <div class="section-header">
+          <button type="button" class="guide-abu-slot" id="guideAbuSlot" aria-label="Abu the Monkey Cairo Guide"></button>
           <span class="section-eyebrow" data-i18n="guideEyebrow"></span>
           <h2 class="section-title" data-i18n="guideTitle"></h2>
           <p class="section-desc" data-i18n="guideSubtitle"></p>
@@ -383,7 +390,10 @@
   <div class="modal-backdrop" id="trayModal" hidden role="dialog" aria-modal="true" aria-labelledby="trayModalTitle">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 class="modal-title" id="trayModalTitle" data-i18n="trayTitle"></h3>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span id="trayAladdinSlot" aria-hidden="true"></span>
+          <h3 class="modal-title" id="trayModalTitle" data-i18n="trayTitle"></h3>
+        </div>
         <button type="button" class="close-btn" data-close="trayModal" aria-label="Close">×</button>
       </div>
       <div class="modal-body" id="trayModalBody"></div>
@@ -462,11 +472,31 @@
     </div>
   </div>
 
+  <!-- Floating Interactive Genie / Aladdin / Abu Companion Pop-up -->
+  <aside class="companion-popup" id="companionPopup" hidden role="status" aria-live="polite">
+    <div class="companion-avatar" id="companionAvatar" aria-hidden="true"></div>
+    <div class="companion-content">
+      <div class="companion-name" id="companionName"></div>
+      <div class="companion-text" id="companionText"></div>
+    </div>
+    <button type="button" class="companion-close" id="companionCloseBtn" aria-label="Dismiss companion">×</button>
+  </aside>
+
+  <!-- Floating Mini Lamp Orb to Summon Genie / Abu / Aladdin Anytime -->
+  <button type="button" class="genie-peek-fab" id="geniePeekFab" aria-label="Summon Genie, Aladdin or Abu">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M5 14c1.5 2.5 4.5 4 8 4 3.5 0 6-1.8 7-4.5l2-1.5-2.5-.5c-1.5-1.5-3.8-2.5-6.5-2.5-2.2 0-4.2.8-5.5 2L3 9.5 2 11l3 3Z"/>
+      <path d="M9 18v2h8v-2"/>
+      <path d="M12 6c0-1.5 1.5-2 1.5-3.5"/>
+    </svg>
+  </button>
+
   <!-- Toast -->
   <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
 
   <script src="data.js"></script>
   <script src="qr.js"></script>
+  <script src="characters.js"></script>
   <script src="app.js"></script>
   <script src="admin.js"></script>
 </body>

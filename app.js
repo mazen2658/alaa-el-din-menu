@@ -33,7 +33,8 @@
     formatPriceShort,
     formatFxApprox,
     openModal,
-    closeModal
+    closeModal,
+    awakenGenie
   };
 
   /* -------------------- PERSISTENCE -------------------- */
@@ -73,6 +74,9 @@
     state.menu = JSON.parse(JSON.stringify(window.ALAA_DEFAULT_MENU));
     state.config = JSON.parse(JSON.stringify(window.ALAA_DEFAULT_CONFIG));
     renderAll();
+    if (window.AlaaChars && state._initialized) {
+      window.AlaaChars.onLanguageChanged(lang);
+    }
   }
 
   /* -------------------- HELPERS -------------------- */
@@ -172,6 +176,9 @@
     });
 
     renderAll();
+    if (window.AlaaChars && state._initialized) {
+      window.AlaaChars.onLanguageChanged(lang);
+    }
   }
 
   /* -------------------- RENDER STATIC I18N & BRAND -------------------- */
@@ -539,6 +546,7 @@
       }, i * 30);
     }
     renderGenieResult();
+    if (window.AlaaChars) window.AlaaChars.summonLampGeniePopup();
   }
 
   function pickComboForMood(mood) {
@@ -641,6 +649,7 @@
           } catch (e) { /* ignore if blocked */ }
         }
         showToast(`🔊 ${p.ar} — ${p.en}`);
+        if (window.AlaaChars) window.AlaaChars.onPhraseSpoken();
       });
     });
   }
@@ -789,6 +798,7 @@
       link.href = canvas.toDataURL('image/png');
       link.click();
       showToast('✨ PNG Souvenir Ready!');
+      if (window.AlaaChars) window.AlaaChars.onPostcardDownloaded();
     });
   }
 
@@ -802,7 +812,10 @@
     else state.tray.push({ key, dishId, variantIdx, qty: 1 });
     updateTrayUI();
     renderMenuGrid();
-    if (!silent) showToast(`+ ${txt(dish.name)}`);
+    if (!silent) {
+      showToast(`+ ${txt(dish.name)}`);
+      if (window.AlaaChars) window.AlaaChars.onDishAdded();
+    }
   }
 
   function updateTrayQty(key, delta) {
@@ -1058,6 +1071,7 @@
     setupMagicLamp();
     setupPostcardStudio();
     setLanguage(detectInitialLang());
+    state._initialized = true;
   }
 
   document.addEventListener('DOMContentLoaded', init);

@@ -1624,6 +1624,207 @@ button { cursor: pointer; }
 .toast[hidden] { display: none; }
 
 /* ==========================================================================
+   ANIMATED ALADDIN, GENIE & ABU COMPANIONS
+   ========================================================================== */
+.hero-feature-card { position: relative; }
+
+.hero-aladdin-badge {
+  position: absolute;
+  top: -28px;
+  inset-inline-end: -10px;
+  z-index: 6;
+  width: 92px;
+  height: 92px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
+  animation: carpetFloat 3.4s ease-in-out infinite;
+  transition: transform 200ms ease;
+}
+.hero-aladdin-badge:hover { transform: scale(1.1) rotate(-4deg); }
+
+@keyframes carpetFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(2.5deg); }
+}
+
+/* Genie Bursting Out of Magic Lamp */
+.lamp-genie-burst {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  pointer-events: none;
+  filter: drop-shadow(0 0 22px rgba(41, 184, 188, 0.85)) drop-shadow(0 0 10px rgba(247, 215, 131, 0.7));
+}
+.lamp-genie-burst[hidden] { display: none; }
+.lamp-genie-burst.genie-emerge {
+  animation: genieBurstUp 680ms cubic-bezier(0.22, 1.4, 0.36, 1) forwards, genieHover 3s ease-in-out 700ms infinite;
+}
+
+@keyframes genieBurstUp {
+  0% { opacity: 0; transform: translate(-50%, 64px) scale(0.22); }
+  65% { opacity: 1; transform: translate(-50%, -14px) scale(1.12); }
+  100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+@keyframes genieHover {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, -9px); }
+}
+
+.lamp-rub-zone.awakened .lamp-artwork {
+  opacity: 0.32;
+  transform: scale(0.92);
+}
+
+/* Menu Perched Abu the Monkey Mascot */
+.menu-header-with-abu {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.abu-mascot-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 6px 14px 6px 8px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #FFFDF7, var(--gold-100));
+  border: 1.5px solid var(--gold-400);
+  box-shadow: 0 8px 20px rgba(180, 120, 20, 0.16);
+  color: var(--night-900);
+  font-weight: 800;
+  font-size: 0.84rem;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.abu-mascot-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 12px 26px rgba(180, 120, 20, 0.26);
+}
+.abu-mascot-btn.abu-jump {
+  animation: abuHop 460ms cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+@keyframes abuHop {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  45% { transform: translateY(-14px) rotate(-6deg); }
+}
+
+.guide-abu-slot {
+  display: inline-grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin-bottom: 4px;
+  animation: carpetFloat 3.8s ease-in-out infinite;
+}
+
+/* Floating Interactive Genie / Aladdin / Abu Companion Pop-up */
+.companion-popup {
+  position: fixed;
+  bottom: 92px;
+  inset-inline-start: 14px;
+  z-index: 110;
+  max-width: min(350px, calc(100vw - 28px));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(12, 18, 43, 0.96), rgba(24, 38, 86, 0.96));
+  border: 2px solid var(--gold-400);
+  color: #FFFDF7;
+  box-shadow: 0 18px 44px rgba(7, 11, 26, 0.5), 0 0 24px rgba(41, 184, 188, 0.3);
+  backdrop-filter: blur(12px);
+}
+.companion-popup[hidden] { display: none; }
+.companion-popup.pop-enter {
+  animation: companionPopIn 420ms cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+.companion-popup[data-character="abu"] {
+  border-color: #F59E0B;
+  box-shadow: 0 18px 44px rgba(7, 11, 26, 0.45), 0 0 22px rgba(245, 158, 11, 0.28);
+}
+.companion-popup[data-character="aladdin"] {
+  border-color: #C084FC;
+  box-shadow: 0 18px 44px rgba(7, 11, 26, 0.45), 0 0 22px rgba(192, 132, 252, 0.28);
+}
+
+@keyframes companionPopIn {
+  0% { opacity: 0; transform: translateY(28px) scale(0.75); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.companion-avatar {
+  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  margin-inline-start: -8px;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4));
+  animation: carpetFloat 2.8s ease-in-out infinite;
+}
+.companion-content { flex: 1; min-width: 0; }
+.companion-name {
+  font-size: 0.74rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: var(--gold-300);
+  margin-bottom: 2px;
+}
+.companion-text {
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: #FFFDF7;
+  font-weight: 600;
+}
+.companion-close {
+  align-self: flex-start;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFDF7;
+  font-size: 1rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.companion-close:hover { background: rgba(255, 255, 255, 0.26); }
+
+/* Floating Mini Magic Lamp Summon Button */
+.genie-peek-fab {
+  position: fixed;
+  bottom: 92px;
+  inset-inline-end: 14px;
+  z-index: 75;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 2px solid var(--gold-300);
+  background: radial-gradient(circle at 35% 30%, #29B8BC, #0C122B 80%);
+  color: var(--gold-300);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 28px rgba(7, 11, 26, 0.45), 0 0 18px rgba(41, 184, 188, 0.45);
+  transition: transform 200ms ease;
+}
+.genie-peek-fab:hover { transform: scale(1.1) rotate(-8deg); }
+
+.char-sparkles { animation: twinklePulse 1.8s ease-in-out infinite; }
+@keyframes twinklePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+/* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
 @media (min-width: 768px) {

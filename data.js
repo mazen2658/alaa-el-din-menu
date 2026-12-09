@@ -768,7 +768,8 @@ window.ALAA_I18N = {
     viewTray: 'عرض الطلب للنادل',
     chefStory: 'حكاية الطبق',
     chooseSize: 'اختر الوزن / الحجم',
-    noResults: 'لم نجد أصنافاً مطابقة لبحثك. جرب كلمة أخرى!'
+    noResults: 'لم نجد أصنافاً مطابقة لبحثك. جرب كلمة أخرى!',
+    abuPrompt: 'اضغط على «أبو» لسر الأكل المصري!'
   },
   en: {
     dir: 'ltr',
@@ -865,7 +866,8 @@ window.ALAA_I18N = {
     viewTray: 'Show Order to Waiter',
     chefStory: 'Cultural Story',
     chooseSize: 'Choose Weight / Portion',
-    noResults: 'No dishes match your search. Try another keyword!'
+    noResults: 'No dishes match your search. Try another keyword!',
+    abuPrompt: 'Tap Abu the Monkey for a secret Cairo food tip!'
   },
   zh: {
     dir: 'ltr',
@@ -962,6 +964,7 @@ window.ALAA_I18N = {
     viewTray: '查看点单 / 出示给服务员',
     chefStory: '文化小科普',
     chooseSize: '选择分量 / 规格',
-    noResults: '没有找到相关菜品，试试别的关键词吧！'
+    noResults: '没有找到相关菜品，试试别的关键词吧！',
+    abuPrompt: '点一点小猴「阿布」，解锁开罗隐藏吃法！'
   }
 };
