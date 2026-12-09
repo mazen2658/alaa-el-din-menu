@@ -281,7 +281,8 @@
     const search = document.getElementById('menuSearchInput');
     if (search) search.placeholder = t('searchPlaceholder');
 
-    const logoSrc = state.config.logoUrl || 'assets/images/alaa-el-din-logo.jpg';
+    const rawLogo = state.config.logoUrl || 'assets/images/alaa-el-din-logo.jpg?v=2';
+    const logoSrc = rawLogo === 'assets/images/alaa-el-din-logo.jpg' ? 'assets/images/alaa-el-din-logo.jpg?v=2' : rawLogo;
     ['headerLogoImg', 'heroLogoImg', 'locLogoImg', 'footerLogoImg'].forEach(id => {
       const img = document.getElementById(id);
       if (img && img.src !== logoSrc) img.src = logoSrc;

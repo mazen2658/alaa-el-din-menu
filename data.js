@@ -4,7 +4,7 @@
    ========================================================================== */
 
 window.ALAA_DEFAULT_CONFIG = {
-  logoUrl: 'assets/images/alaa-el-din-logo.jpg',
+  logoUrl: 'assets/images/alaa-el-din-logo.jpg?v=2',
   restaurantName: {
     ar: 'كبابجي ومشويات علاء الدين',
     en: 'Alaa El Din Kababgy',
