@@ -75,9 +75,9 @@
     return tex;
   }
 
-  // Generate photorealistic Charcoal-Seared Meat PBR Texture Set (map + bumpMap + roughnessMap)
+  // Generate photorealistic Charcoal-Seared Meat PBR Texture Set (optimized 256px for silky 60fps!)
   function createGrilledMeatTextures(variant = 'lamb') {
-    const sz = isLowEnd ? 256 : 512;
+    const sz = 256;
     const diffC = document.createElement('canvas'); diffC.width = sz; diffC.height = sz;
     const bumpC = document.createElement('canvas'); bumpC.width = sz; bumpC.height = sz;
     const roughC = document.createElement('canvas'); roughC.width = sz; roughC.height = sz;
@@ -108,7 +108,7 @@
     rCtx.fillRect(0, 0, sz, sz);
 
     // Organic meat fiber / marbled fat mottling & juicy caramelized patches
-    const speckCount = isLowEnd ? 550 : 1400;
+    const speckCount = 480;
     for (let i = 0; i < speckCount; i++) {
       const x = Math.random() * sz;
       const y = Math.random() * sz;
@@ -303,10 +303,10 @@
   }
 
   /* -------------------- HIGH-POLY SMOOTH SCULPTED 3D FOOD GEOMETRIES -------------------- */
-  // Smooth organic rounded kebab meat chunk (ZERO low-poly flat facets!)
+  // Smooth organic rounded kebab meat chunk (optimal high-poly smooth shading, 4x faster!)
   function createSmoothMeatChunk(rx, ry, rz, seed = 1) {
-    const segU = isLowEnd ? 26 : 44;
-    const segV = isLowEnd ? 20 : 32;
+    const segU = isLowEnd ? 18 : 24;
+    const segV = isLowEnd ? 14 : 18;
     const geo = new THREE.SphereGeometry(1, segU, segV);
     const pos = geo.attributes.position;
 
@@ -520,7 +520,8 @@
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.24;
     renderer.outputEncoding = THREE.sRGBEncoding;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isLowEnd ? 1.5 : 2));
+    // Cap DPR at 1.25 to avoid 4K fragment shader bottlenecks on integrated GPUs
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
     renderer.setSize(window.innerWidth, window.innerHeight);
 
     const scene = new THREE.Scene();
@@ -553,8 +554,8 @@
     skewer.scale.setScalar(isMobile ? 0.72 : 0.90);
     pivot.add(skewer);
 
-    // --- GLOWING FLICKERING EMBERS PARTICLE SYSTEM ---
-    const emberCount = prefersReduced ? 45 : (isLowEnd ? 95 : 260);
+    // --- GLOWING FLICKERING EMBERS PARTICLE SYSTEM (lean GPU count) ---
+    const emberCount = prefersReduced ? 35 : (isLowEnd ? 65 : 115);
     const emberPos = new Float32Array(emberCount * 3);
     const emberCol = new Float32Array(emberCount * 3);
     const emberSpeed = new Float32Array(emberCount);
@@ -587,8 +588,8 @@
     }));
     scene.add(embers);
 
-    // --- RISING SMOKE PLUMES ---
-    const smokeCount = prefersReduced ? 6 : (isLowEnd ? 12 : 22);
+    // --- RISING SMOKE PLUMES (low overdraw for locked 60fps) ---
+    const smokeCount = prefersReduced ? 3 : (isLowEnd ? 4 : 7);
     const smokeSprite = createRadialSprite('rgba(235,215,200,0.22)', 'rgba(130,105,95,0.10)', 'rgba(20,16,28,0)');
     const smokeParticles = [];
     for (let i = 0; i < smokeCount; i++) {
@@ -639,6 +640,12 @@
     function animate() {
       requestAnimationFrame(animate);
       if (!animRunning) return;
+      // Pause Hero GPU rendering automatically once scrolled deep past Hero + Story!
+      if (heroCtrl.scrollProgress >= 0.98) {
+        if (canvas.style.visibility !== 'hidden') canvas.style.visibility = 'hidden';
+        return;
+      }
+      if (canvas.style.visibility === 'hidden') canvas.style.visibility = 'visible';
 
       const t = clock.getElapsedTime();
       const sp = heroCtrl.scrollProgress;
@@ -707,7 +714,7 @@
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.25;
     renderer.outputEncoding = THREE.sRGBEncoding;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isLowEnd ? 1.5 : 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
     renderer.setSize(wrap.clientWidth, wrap.clientHeight || 340);
 
     const scene = new THREE.Scene();
@@ -853,9 +860,20 @@
       renderer.setSize(w, h);
     });
 
+    // ONLY render the 3D Signature Showcase when it is actually scrolled into view!
+    let showcaseVisible = false;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        showcaseVisible = entries[0].isIntersecting;
+      }, { rootMargin: '120px' }).observe(wrap);
+    } else {
+      showcaseVisible = true;
+    }
+
     const clock = new THREE.Clock();
     function animateShowcase() {
       requestAnimationFrame(animateShowcase);
+      if (!showcaseVisible || document.hidden) return;
       const t = clock.getElapsedTime();
       if (!isDragging && !prefersReduced) {
         stageGroup.rotation.y += 0.008 + velY;

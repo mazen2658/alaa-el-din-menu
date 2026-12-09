@@ -163,86 +163,24 @@
     }
   }
 
-  /* -------------------- CUSTOM FLAME CURSOR -------------------- */
-  function initFlameCursor() {
-    if (prefersReduced || window.matchMedia('(pointer: coarse)').matches) return;
-    const glow = document.getElementById('flameCursor');
-    const core = document.getElementById('flameCursorCore');
-    if (!glow || !core) return;
-
-    let tx = -100, ty = -100, gx = -100, gy = -100;
-    window.addEventListener('pointermove', (e) => {
-      tx = e.clientX; ty = e.clientY;
-      document.body.classList.add('cursor-active');
-      core.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
-    }, { passive: true });
-
-    document.addEventListener('pointerleave', () => document.body.classList.remove('cursor-active'));
-    document.addEventListener('pointerover', (e) => {
-      const interactive = e.target.closest('a, button, .dish-card, .gallery-card, input');
-      document.body.classList.toggle('cursor-hover', Boolean(interactive));
-    });
-
-    function tick() {
-      gx += (tx - gx) * 0.16;
-      gy += (ty - gy) * 0.16;
-      glow.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
-      requestAnimationFrame(tick);
-    }
-    tick();
-  }
-
-  /* -------------------- MAGNETIC CTA BUTTONS -------------------- */
-  function initMagneticButtons() {
-    if (prefersReduced || window.matchMedia('(pointer: coarse)').matches) return;
-    document.querySelectorAll('.magnetic-btn').forEach(btn => {
-      btn.addEventListener('pointermove', (e) => {
-        const rect = btn.getBoundingClientRect();
-        const x = (e.clientX - rect.left - rect.width / 2) * 0.28;
-        const y = (e.clientY - rect.top - rect.height / 2) * 0.28;
-        btn.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      });
-      btn.addEventListener('pointerleave', () => {
-        btn.style.transform = 'translate3d(0, 0, 0)';
-      });
-    });
-  }
-
-  /* -------------------- LENIS SMOOTH SCROLL + GSAP SCROLLTRIGGER -------------------- */
+  /* -------------------- NATIVE HARDWARE SCROLL + GSAP SCROLLTRIGGER -------------------- */
   function initSmoothScrollAndGsap() {
-    // Sticky Navbar Blur on Scroll + 3D Skewer Scroll Progress
+    // Sticky Navbar & 3D Skewer Scroll Progress synced on passive scroll (zero JS scroll hijack lag!)
     const navbar = document.getElementById('navbar');
+    let scrollTicking = false;
     function handleScrollSync() {
-      const y = window.scrollY || window.pageYOffset;
-      navbar.classList.toggle('scrolled', y > 30);
-      const maxHeroScroll = Math.max(window.innerHeight * 2.1, 1200);
-      if (window.AlaaScene) window.AlaaScene.setScrollProgress(Math.min(1, y / maxHeroScroll));
+      if (scrollTicking) return;
+      scrollTicking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY || window.pageYOffset;
+        navbar.classList.toggle('scrolled', y > 30);
+        const maxHeroScroll = Math.max(window.innerHeight * 1.8, 1050);
+        if (window.AlaaScene) window.AlaaScene.setScrollProgress(Math.min(1, y / maxHeroScroll));
+        scrollTicking = false;
+      });
     }
     window.addEventListener('scroll', handleScrollSync, { passive: true });
     handleScrollSync();
-
-    // Lenis Smooth Scroll (respects reduced motion)
-    if (typeof Lenis !== 'undefined' && !prefersReduced) {
-      const lenis = new Lenis({ duration: 1.15, smoothWheel: true, touchMultiplier: 1.5 });
-      function raf(time) {
-        lenis.raf(time);
-        requestAnimationFrame(raf);
-      }
-      requestAnimationFrame(raf);
-      if (typeof ScrollTrigger !== 'undefined') lenis.on('scroll', ScrollTrigger.update);
-
-      // Smooth anchor links via Lenis
-      document.querySelectorAll('a[href^="#"]').forEach(link => {
-        link.addEventListener('click', (e) => {
-          const id = link.getAttribute('href');
-          const target = id && id.length > 1 ? document.querySelector(id) : null;
-          if (target) {
-            e.preventDefault();
-            lenis.scrollTo(target, { offset: -72 });
-          }
-        });
-      });
-    }
 
     // GSAP + ScrollTrigger Staggered Reveals & Floating Spice Parallax
     if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined' && !prefersReduced) {
@@ -251,10 +189,10 @@
       document.querySelectorAll('.gs-reveal').forEach(el => {
         gsap.fromTo(
           el,
-          { y: 42, opacity: 0 },
+          { y: 34, opacity: 0 },
           {
-            y: 0, opacity: 1, duration: 0.85, ease: 'power3.out',
-            scrollTrigger: { trigger: el, start: 'top 86%', once: true }
+            y: 0, opacity: 1, duration: 0.72, ease: 'power3.out',
+            scrollTrigger: { trigger: el, start: 'top 88%', once: true }
           }
         );
       });
@@ -262,10 +200,10 @@
       document.querySelectorAll('.floating-spice').forEach(sp => {
         const speed = Number(sp.dataset.speed) || 0.25;
         gsap.to(sp, {
-          y: () => speed * 260,
-          rotation: speed * 120,
+          y: () => speed * 220,
+          rotation: speed * 100,
           ease: 'none',
-          scrollTrigger: { trigger: sp.parentElement, start: 'top bottom', end: 'bottom top', scrub: true }
+          scrollTrigger: { trigger: sp.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.4 }
         });
       });
     }
@@ -760,12 +698,10 @@
     setLanguage(detectInitialLang());
     state._initialized = true;
 
-    initFlameCursor();
-    initMagneticButtons();
     initSmoothScrollAndGsap();
 
-    // Snappy cinematic reveal of preloader
-    setTimeout(dismissPreloader, prefersReduced ? 120 : 850);
+    // Snappy reveal of preloader
+    setTimeout(dismissPreloader, prefersReduced ? 100 : 600);
   }
 
   document.addEventListener('DOMContentLoaded', init);
