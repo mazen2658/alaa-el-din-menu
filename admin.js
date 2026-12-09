@@ -463,8 +463,16 @@
 
     const drawQr = (urlText) => {
       const container = document.getElementById('qrSvgContainer');
+      const finalUrl = urlText || baseUrl;
       try {
-        container.innerHTML = window.AlaaQR.toSVG(urlText || baseUrl);
+        if (typeof window.qrcode === 'function') {
+          const qr = window.qrcode(0, 'M');
+          qr.addData(finalUrl);
+          qr.make();
+          container.innerHTML = qr.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
+        } else {
+          container.innerHTML = window.AlaaQR.toSVG(finalUrl);
+        }
       } catch (e) {
         container.innerHTML = `<p style="color:#000; font-size:0.8rem;">URL too long for compact QR</p>`;
       }
