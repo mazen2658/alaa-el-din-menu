@@ -337,6 +337,17 @@
         </div>
 
         <div class="form-group">
+          <label class="form-label">شعار المطعم (Logo URL أو رفع نسخة عالية الجودة)</label>
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <input type="text" class="form-control" name="logoUrl" id="settingsLogoUrl" value="${esc(cfg.logoUrl || 'assets/images/alaa-el-din-logo.jpg')}" style="flex:1;" />
+            <label class="btn btn-outline btn-sm" style="margin:0;">
+              📷 رفع شعار جديد
+              <input type="file" accept="image/*" id="settingsLogoFile" hidden />
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
           <label class="form-label">رابط تقييم خرائط جوجل (Google Review URL)</label>
           <input type="url" class="form-control" name="googleReviewUrl" value="${esc(cfg.googleReviewUrl)}" />
         </div>
@@ -367,9 +378,21 @@
       </form>
     `;
 
+    document.getElementById('settingsLogoFile').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('settingsLogoUrl').value = reader.result;
+        window.AlaaApp.showToast('✓ تم تحميل الشعار الجديد');
+      };
+      reader.readAsDataURL(file);
+    });
+
     document.getElementById('adminSettingsForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const fd = new FormData(e.target);
+      cfg.logoUrl = fd.get('logoUrl') || cfg.logoUrl;
       cfg.whatsapp = fd.get('whatsapp') || cfg.whatsapp;
       cfg.adminPin = fd.get('adminPin') || '1234';
       cfg.googleReviewUrl = fd.get('googleReviewUrl') || cfg.googleReviewUrl;
@@ -413,6 +436,7 @@
       </div>
 
       <div class="qr-tent-preview" id="printableQrTent">
+        <img src="${esc(window.AlaaApp.state.config.logoUrl || 'assets/images/alaa-el-din-logo.jpg')}" alt="شعار كبابجي ومشويات علاء الدين" class="tent-logo-seal" />
         <div style="font-size:0.8rem; letter-spacing:0.08em; color:var(--gold-300); font-weight:800;">✦ 100% HALAL • SHERATON CAIRO ✦</div>
         <h3 style="font-family:var(--font-display-ar); font-size:1.75rem; margin:6px 0 2px; color:#FFFDF7;">كبابجي ومشويات علاء الدين</h3>
         <div style="font-size:0.95rem; font-weight:700; color:#5EEAD4;">Alaa El Din Grill • 阿拉丁埃及炭烤餐厅</div>

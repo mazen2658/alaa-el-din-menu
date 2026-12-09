@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>كبابجي ومشويات علاء الدين | Alaa El Din Grill — 阿拉丁埃及炭烤餐厅</title>
+  <link rel="icon" type="image/jpeg" href="assets/images/alaa-el-din-logo.jpg" />
   <meta name="description" content="Interactive trilingual QR menu (Arabic / English / 中文) for Alaa El Din Kebabji & Grills in Sheraton El Matar, Cairo. Rub the Magic Lamp, build a bilingual Waiter Card, and create your Cairo Souvenir Postcard!" />
 
   <!-- Multilingual Google Fonts: Arabic (Cairo/Amiri), English (Playfair/Plus Jakarta Sans), Simplified Chinese (Noto Serif/Sans SC) -->
@@ -20,13 +21,8 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#top" class="brand" aria-label="Alaa El Din Home">
-        <span class="brand-crest" aria-hidden="true">
-          <!-- Custom Magic Lamp SVG -->
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 14c1.5 2.5 4.5 4 8 4 3.5 0 6-1.8 7-4.5l2-1.5-2.5-.5c-1.5-1.5-3.8-2.5-6.5-2.5-2.2 0-4.2.8-5.5 2L3 9.5 2 11l3 3Z"/>
-            <path d="M9 18v2h8v-2"/>
-            <path d="M12 6c0-1.5 1.5-2 1.5-3.5"/>
-          </svg>
+        <span class="brand-crest brand-logo-crest">
+          <img src="assets/images/alaa-el-din-logo.jpg" alt="شعار كبابجي ومشويات علاء الدين" class="brand-logo-img" id="headerLogoImg" />
         </span>
         <span class="brand-text">
           <span class="brand-name" id="brandName">كبابجي ومشويات علاء الدين</span>
@@ -66,15 +62,18 @@
       <div class="hero-overlay" aria-hidden="true"></div>
       <div class="container hero-content">
         <div>
-          <div class="hero-badges">
-            <span class="hero-badge halal">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
-              <span data-i18n="badgeHalal">حلال ١٠٠٪</span>
-            </span>
-            <span class="hero-badge">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span data-i18n="badgeNearAirport">شيراتون المطار • بجوار راديسون بلو</span>
-            </span>
+          <div class="hero-brand-lockup">
+            <img src="assets/images/alaa-el-din-logo.jpg" alt="شعار مطاعم علاء الدين" class="hero-logo-seal" id="heroLogoImg" />
+            <div class="hero-badges" style="margin-bottom:0;">
+              <span class="hero-badge halal">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+                <span data-i18n="badgeHalal">حلال ١٠٠٪</span>
+              </span>
+              <span class="hero-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span data-i18n="badgeNearAirport">شيراتون المطار • بجوار راديسون بلو</span>
+              </span>
+            </div>
           </div>
 
           <p class="hero-eyebrow" data-i18n="heroEyebrow">مرحباً بك في عالم النكهات المصرية الأصيلة</p>
@@ -330,7 +329,10 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <h3 class="footer-title" id="footerName">كبابجي ومشويات علاء الدين</h3>
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:10px;">
+            <img src="assets/images/alaa-el-din-logo.jpg" alt="شعار كبابجي ومشويات علاء الدين" class="footer-logo-seal" id="footerLogoImg" />
+            <h3 class="footer-title" id="footerName" style="margin:0;">كبابجي ومشويات علاء الدين</h3>
+          </div>
           <p id="footerTagline" style="margin:0 0 10px;"></p>
           <p id="footerAddress" style="margin:0 0 6px; font-size:0.9rem;"></p>
           <p id="footerHours" style="margin:0; font-size:0.9rem; color: var(--gold-300); font-weight:700;"></p>

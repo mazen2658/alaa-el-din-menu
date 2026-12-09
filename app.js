@@ -194,7 +194,12 @@
     const guestInput = document.getElementById('guestNameInput');
     if (guestInput) guestInput.placeholder = t('yourNamePlaceholder');
 
-    // Brand & Config info
+    // Brand & Config info (including live real restaurant logo!)
+    const logoSrc = state.config.logoUrl || 'assets/images/alaa-el-din-logo.jpg';
+    ['headerLogoImg', 'heroLogoImg', 'footerLogoImg'].forEach(id => {
+      const img = document.getElementById(id);
+      if (img && img.src !== logoSrc) img.src = logoSrc;
+    });
     document.getElementById('brandName').textContent = txt(state.config.restaurantName);
     document.getElementById('brandSub').textContent =
       state.lang === 'ar' ? 'شيراتون المطار • القاهرة' :
@@ -696,20 +701,23 @@
     ctx.lineWidth = 1.5;
     ctx.strokeRect(42, 42, W - 84, H - 84);
 
-    // Top Arabian Arch Crest
-    ctx.fillStyle = 'rgba(232, 184, 75, 0.14)';
+    // Top Arabian Arch Crest with Real Restaurant Logo!
+    ctx.save();
     ctx.beginPath();
-    ctx.arc(W / 2, 165, 68, 0, Math.PI * 2);
+    ctx.arc(W / 2, 165, 72, 0, Math.PI * 2);
+    ctx.fillStyle = '#FFFFFF';
     ctx.fill();
+    ctx.clip();
+    const logoEl = document.getElementById('heroLogoImg');
+    if (logoEl && logoEl.complete && logoEl.naturalWidth > 0) {
+      ctx.drawImage(logoEl, W / 2 - 72, 165 - 72, 144, 144);
+    }
+    ctx.restore();
     ctx.strokeStyle = '#F7D783';
-    ctx.lineWidth = 2.5;
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.arc(W / 2, 165, 72, 0, Math.PI * 2);
     ctx.stroke();
-
-    // Lamp Icon inside Crest
-    ctx.fillStyle = '#F7D783';
-    ctx.font = '700 46px Georgia, serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('✦', W / 2, 182);
 
     // Header Title
     ctx.fillStyle = '#F7D783';
@@ -1068,6 +1076,8 @@
       }
     });
 
+    const logoImg = document.getElementById('heroLogoImg');
+    if (logoImg) logoImg.addEventListener('load', drawPostcard);
     setupMagicLamp();
     setupPostcardStudio();
     setLanguage(detectInitialLang());
