@@ -313,21 +313,22 @@
     }
   };
 
-  /* -------------------- RANDOM EDGE-PEEKING SPEECH BUBBLE DIRECTOR -------------------- */
+  /* -------------------- SIDE-EDGE PEEKING SPEECH BUBBLE DIRECTOR -------------------- */
   let popTimer = null;
   let lastPopTime = 0;
-  let lastSpot = '';
+  let lastSpot = 'peek-left';
   let dishAddIdx = 0;
   let abuTipIdx = 0;
-  const SPOTS = ['peek-right', 'peek-left', 'peek-bottom-left', 'peek-bottom-right', 'peek-top'];
+  // Strictly LEFT or RIGHT side edges so companions NEVER block the middle of the phone screen!
+  const SPOTS = ['peek-right', 'peek-left'];
 
   function pickRandomSpot(preferred) {
     if (preferred && SPOTS.includes(preferred)) {
       lastSpot = preferred;
       return preferred;
     }
-    const choices = SPOTS.filter(s => s !== lastSpot);
-    const chosen = choices[Math.floor(Math.random() * choices.length)];
+    // Alternate neatly between left edge and right edge!
+    const chosen = lastSpot === 'peek-right' ? 'peek-left' : 'peek-right';
     lastSpot = chosen;
     return chosen;
   }
@@ -373,13 +374,11 @@
     host.dataset.character = who;
     host.dataset.spot = spot;
 
-    // Random vertical offset (24%–62%) when peeking from left or right edge!
-    if (spot === 'peek-left' || spot === 'peek-right') {
-      const randY = Math.floor(24 + Math.random() * 38);
-      host.style.setProperty('--peek-y', `${randY}%`);
-    }
+    // Dock neatly along the lower side edge (144px–210px from bottom) so center reading area stays 100% clear!
+    const randBottom = Math.floor(144 + Math.random() * 68);
+    host.style.setProperty('--peek-bottom', `${randBottom}px`);
 
-    avatarEl.innerHTML = getCharMarkup(who, 96);
+    avatarEl.innerHTML = getCharMarkup(who, 74);
     nameEl.textContent = getCharName(who);
     textEl.textContent = typeof messageObj === 'string' ? messageObj : pickText(messageObj);
 
@@ -391,7 +390,7 @@
     clearTimeout(popTimer);
     popTimer = setTimeout(() => {
       host.hidden = true;
-    }, opts.duration || 5000);
+    }, opts.duration || 4200);
   }
 
   function summonLampGeniePopup() {

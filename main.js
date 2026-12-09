@@ -182,17 +182,18 @@
     window.addEventListener('scroll', handleScrollSync, { passive: true });
     handleScrollSync();
 
-    // GSAP + ScrollTrigger Staggered Reveals & Floating Spice Parallax
-    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined' && !prefersReduced) {
+    // GSAP + ScrollTrigger Reveals (Desktop only — on phones keep every section 100% visible immediately with ZERO blank scroll gaps!)
+    const isPhone = window.innerWidth < 768;
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined' && !prefersReduced && !isPhone) {
       gsap.registerPlugin(ScrollTrigger);
 
       document.querySelectorAll('.gs-reveal').forEach(el => {
         gsap.fromTo(
           el,
-          { y: 34, opacity: 0 },
+          { y: 28, opacity: 0 },
           {
-            y: 0, opacity: 1, duration: 0.72, ease: 'power3.out',
-            scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+            y: 0, opacity: 1, duration: 0.65, ease: 'power3.out',
+            scrollTrigger: { trigger: el, start: 'top 94%', once: true }
           }
         );
       });
@@ -200,12 +201,14 @@
       document.querySelectorAll('.floating-spice').forEach(sp => {
         const speed = Number(sp.dataset.speed) || 0.25;
         gsap.to(sp, {
-          y: () => speed * 220,
-          rotation: speed * 100,
+          y: () => speed * 180,
+          rotation: speed * 90,
           ease: 'none',
           scrollTrigger: { trigger: sp.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.4 }
         });
       });
+
+      setTimeout(() => ScrollTrigger.refresh(), 250);
     }
   }
 
