@@ -104,12 +104,19 @@
 
   function openModal(id) {
     const el = document.getElementById(id);
-    if (el) { el.hidden = false; document.body.style.overflow = 'hidden'; }
+    if (el) {
+      el.hidden = false;
+      document.body.style.overflow = 'hidden';
+      document.body.classList.add('modal-open');
+    }
   }
   function closeModal(id) {
     const el = document.getElementById(id);
     if (el) el.hidden = true;
-    if (!document.querySelector('.modal-backdrop:not([hidden])')) document.body.style.overflow = '';
+    if (!document.querySelector('.modal-backdrop:not([hidden])')) {
+      document.body.style.overflow = '';
+      document.body.classList.remove('modal-open');
+    }
   }
 
   /* -------------------- LANGUAGE -------------------- */

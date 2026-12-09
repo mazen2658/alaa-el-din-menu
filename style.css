@@ -1232,14 +1232,17 @@ html[dir="rtl"] .reviews-track { animation-name: marqueeScrollRtl; }
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 200;
-  background: rgba(5, 4, 10, 0.82);
+  z-index: 5000;
+  isolation: isolate;
+  background: rgba(5, 4, 10, 0.84);
   backdrop-filter: blur(8px);
   display: grid;
   place-items: center;
   padding: 16px;
   overflow-y: auto;
 }
+body.modal-open .map-frame-wrap iframe,
+body.modal-open .floating-tray { visibility: hidden; }
 .modal-backdrop[hidden] { display: none; }
 
 .modal-card {
