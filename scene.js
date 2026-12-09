@@ -409,8 +409,8 @@
       tomato: new THREE.MeshStandardMaterial({
         map: tomatoTex, roughness: 0.18, metalness: 0.04
       }),
-      greenPepper: new THREE.MeshStandardMaterial({ color: 0x2F7E28, roughness: 0.24, metalness: 0.04 }),
-      redPepper:   new THREE.MeshStandardMaterial({ color: 0xC62818, roughness: 0.24, metalness: 0.04 }),
+      greenPepper: new THREE.MeshStandardMaterial({ color: 0x1A6E1E, roughness: 0.22, metalness: 0.02, emissive: 0x072108, emissiveIntensity: 0.25 }),
+      redPepper:   new THREE.MeshStandardMaterial({ color: 0xBA1A12, roughness: 0.22, metalness: 0.02, emissive: 0x2B0503, emissiveIntensity: 0.25 }),
       onion: new THREE.MeshStandardMaterial({ map: onionTex, roughness: 0.36, metalness: 0.02 }),
       tahini: new THREE.MeshStandardMaterial({ map: tahiniTex, roughness: 0.34, metalness: 0.02 }),
       ceramic: new THREE.MeshStandardMaterial({ color: 0x162044, roughness: 0.22, metalness: 0.2 }),
@@ -488,8 +488,8 @@
         stem.position.y = 0.31;
         mesh.add(stem);
       } else if (it.type === 'gpep' || it.type === 'rpep') {
-        mesh = new THREE.Mesh(createPepperPieceGeo(0.54, 0.12), it.type === 'gpep' ? m.greenPepper : m.redPepper);
-        mesh.rotation.set(Math.PI / 2 + 0.18, idx * 0.7, 0.25);
+        mesh = new THREE.Mesh(createPepperPieceGeo(0.50, 0.14), it.type === 'gpep' ? m.greenPepper : m.redPepper);
+        mesh.rotation.set(Math.PI / 2 + 0.12, idx * 0.6, 0.12);
       } else if (it.type === 'onion') {
         mesh = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.50, 0.20, 32), m.onion);
         mesh.rotation.set(0.18, 0, -0.14);
