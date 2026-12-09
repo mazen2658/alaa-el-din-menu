@@ -313,11 +313,24 @@
     }
   };
 
-  /* -------------------- FLOATING INTERACTIVE COMPANION POP-UP -------------------- */
+  /* -------------------- RANDOM EDGE-PEEKING SPEECH BUBBLE DIRECTOR -------------------- */
   let popTimer = null;
   let lastPopTime = 0;
+  let lastSpot = '';
   let dishAddIdx = 0;
   let abuTipIdx = 0;
+  const SPOTS = ['peek-right', 'peek-left', 'peek-bottom-left', 'peek-bottom-right', 'peek-top'];
+
+  function pickRandomSpot(preferred) {
+    if (preferred && SPOTS.includes(preferred)) {
+      lastSpot = preferred;
+      return preferred;
+    }
+    const choices = SPOTS.filter(s => s !== lastSpot);
+    const chosen = choices[Math.floor(Math.random() * choices.length)];
+    lastSpot = chosen;
+    return chosen;
+  }
 
   function currentLang() {
     return (global.AlaaApp && global.AlaaApp.state && global.AlaaApp.state.lang) || 'ar';
@@ -328,7 +341,7 @@
     return obj[l] || obj.en || obj.ar || '';
   }
 
-  function getCharMarkup(who, size = 76) {
+  function getCharMarkup(who, size = 94) {
     if (who === 'aladdin') return aladdinSVG(size);
     if (who === 'abu') return abuSVG(size);
     return genieSVG(size);
@@ -337,16 +350,16 @@
   function getCharName(who) {
     const l = currentLang();
     const names = {
-      genie:   { ar: 'جني علاء الدين', en: 'Chef Genie', zh: '神灯精灵' },
-      aladdin: { ar: 'علاء الدين',     en: 'Aladdin',    zh: '阿拉丁' },
-      abu:     { ar: 'أبو (صديق علاء الدين)', en: 'Abu the Monkey', zh: '小猴阿布' }
+      genie:   { ar: 'جني علاء الدين ✨', en: 'Chef Genie ✨', zh: '神灯精灵 ✨' },
+      aladdin: { ar: 'علاء الدين 🧞‍♂️',    en: 'Aladdin',       zh: '阿拉丁' },
+      abu:     { ar: 'أبو (صديق علاء الدين) 🐒', en: 'Abu the Monkey 🐒', zh: '小猴阿布 🐒' }
     };
     return (names[who] && names[who][l]) || who;
   }
 
   function pop(who, messageObj, opts = {}) {
     const now = Date.now();
-    if (!opts.force && now - lastPopTime < 1400) return;
+    if (!opts.force && now - lastPopTime < 1300) return;
     lastPopTime = now;
 
     const host = document.getElementById('companionPopup');
@@ -356,11 +369,20 @@
     const nameEl = document.getElementById('companionName');
     const textEl = document.getElementById('companionText');
 
-    avatarEl.innerHTML = getCharMarkup(who, 78);
+    const spot = pickRandomSpot(opts.spot);
+    host.dataset.character = who;
+    host.dataset.spot = spot;
+
+    // Random vertical offset (24%–62%) when peeking from left or right edge!
+    if (spot === 'peek-left' || spot === 'peek-right') {
+      const randY = Math.floor(24 + Math.random() * 38);
+      host.style.setProperty('--peek-y', `${randY}%`);
+    }
+
+    avatarEl.innerHTML = getCharMarkup(who, 96);
     nameEl.textContent = getCharName(who);
     textEl.textContent = typeof messageObj === 'string' ? messageObj : pickText(messageObj);
 
-    host.dataset.character = who;
     host.hidden = false;
     host.classList.remove('pop-enter');
     void host.offsetWidth; // trigger animation reflow
@@ -369,7 +391,7 @@
     clearTimeout(popTimer);
     popTimer = setTimeout(() => {
       host.hidden = true;
-    }, opts.duration || 4800);
+    }, opts.duration || 5000);
   }
 
   function summonLampGeniePopup() {
@@ -469,6 +491,43 @@
       closeBtn.addEventListener('click', () => {
         document.getElementById('companionPopup').hidden = true;
       });
+    }
+
+    // Tapping the peeking character himself makes him hop to a brand-new random edge with a fresh tip!
+    const avatarTap = document.getElementById('companionAvatar');
+    if (avatarTap) {
+      avatarTap.addEventListener('click', () => {
+        const roll = Math.floor(Math.random() * 3);
+        if (roll === 0) pop('genie', LINES.welcomeGenie, { force: true });
+        else if (roll === 1) {
+          const line = LINES.abuClick[abuTipIdx % LINES.abuClick.length];
+          abuTipIdx += 1;
+          pop('abu', line, { force: true });
+        } else {
+          pop('aladdin', LINES.aladdinClick, { force: true });
+        }
+      });
+    }
+
+    // Subtle scroll-triggered surprise peeks when reaching Menu or Souvenir for the first time
+    const seenSections = new Set();
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting || seenSections.has(entry.target.id)) return;
+          if (document.querySelector('.modal-backdrop:not([hidden])')) return;
+          seenSections.add(entry.target.id);
+          if (entry.target.id === 'menu') {
+            pop('abu', LINES.abuClick[0], { duration: 4800 });
+          } else if (entry.target.id === 'souvenir') {
+            pop('aladdin', LINES.postcardYay, { duration: 4800 });
+          }
+        });
+      }, { threshold: 0.25 });
+      const menuEl = document.getElementById('menu');
+      const souvEl = document.getElementById('souvenir');
+      if (menuEl) obs.observe(menuEl);
+      if (souvEl) obs.observe(souvEl);
     }
 
     // Hero "Rub the Magic Lamp" CTA also bursts the Genie out dramatically!

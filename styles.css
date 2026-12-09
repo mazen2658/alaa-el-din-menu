@@ -1725,79 +1725,237 @@ button { cursor: pointer; }
   animation: carpetFloat 3.8s ease-in-out infinite;
 }
 
-/* Floating Interactive Genie / Aladdin / Abu Companion Pop-up */
-.companion-popup {
+/* ==========================================================================
+   FREE-FLOATING RANDOM EDGE-PEEKING COMPANION + CARTOON SPEECH BUBBLE
+   ========================================================================== */
+.peeker-stage {
   position: fixed;
-  bottom: 92px;
-  inset-inline-start: 14px;
-  z-index: 110;
-  max-width: min(350px, calc(100vw - 28px));
+  z-index: 115;
   display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  border-radius: 22px;
-  background: linear-gradient(135deg, rgba(12, 18, 43, 0.96), rgba(24, 38, 86, 0.96));
-  border: 2px solid var(--gold-400);
-  color: #FFFDF7;
-  box-shadow: 0 18px 44px rgba(7, 11, 26, 0.5), 0 0 24px rgba(41, 184, 188, 0.3);
-  backdrop-filter: blur(12px);
+  align-items: flex-end;
+  gap: 4px;
+  pointer-events: none;
+  max-width: calc(100vw - 12px);
 }
-.companion-popup[hidden] { display: none; }
-.companion-popup.pop-enter {
-  animation: companionPopIn 420ms cubic-bezier(0.22, 1.35, 0.36, 1);
+.peeker-stage[hidden] { display: none; }
+
+.peeker-char {
+  flex-shrink: 0;
+  width: 96px;
+  height: 96px;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  cursor: pointer;
+  filter: drop-shadow(0 10px 18px rgba(7, 11, 26, 0.48)) drop-shadow(0 0 14px rgba(41, 184, 188, 0.45));
 }
-.companion-popup[data-character="abu"] {
-  border-color: #F59E0B;
-  box-shadow: 0 18px 44px rgba(7, 11, 26, 0.45), 0 0 22px rgba(245, 158, 11, 0.28);
+.peeker-stage[data-character="abu"] .peeker-char {
+  filter: drop-shadow(0 10px 18px rgba(7, 11, 26, 0.45)) drop-shadow(0 0 12px rgba(245, 158, 11, 0.45));
 }
-.companion-popup[data-character="aladdin"] {
-  border-color: #C084FC;
-  box-shadow: 0 18px 44px rgba(7, 11, 26, 0.45), 0 0 22px rgba(192, 132, 252, 0.28);
+.peeker-stage[data-character="aladdin"] .peeker-char {
+  filter: drop-shadow(0 10px 18px rgba(7, 11, 26, 0.45)) drop-shadow(0 0 12px rgba(192, 132, 252, 0.45));
 }
 
-@keyframes companionPopIn {
-  0% { opacity: 0; transform: translateY(28px) scale(0.75); }
+.peeker-bubble {
+  position: relative;
+  pointer-events: auto;
+  max-width: min(238px, calc(100vw - 124px));
+  padding: 11px 14px 12px;
+  border-radius: 20px;
+  background: #FFFDF7;
+  color: #131A3A;
+  border: 2.5px solid var(--gold-500);
+  box-shadow: 0 14px 34px rgba(7, 11, 26, 0.36);
+}
+.peeker-stage[data-character="genie"] .peeker-bubble { border-color: #14969A; }
+.peeker-stage[data-character="abu"] .peeker-bubble   { border-color: #D97706; }
+.peeker-stage[data-character="aladdin"] .peeker-bubble { border-color: #7C3AED; }
+
+.peeker-name {
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  color: var(--ember-600);
+  margin-bottom: 2px;
+  padding-inline-end: 20px;
+}
+.peeker-stage[data-character="genie"] .peeker-name { color: #0E7490; }
+.peeker-stage[data-character="aladdin"] .peeker-name { color: #6D28D9; }
+
+.peeker-text {
+  font-size: 0.84rem;
+  line-height: 1.42;
+  font-weight: 700;
+  color: #1B1512;
+}
+
+.peeker-close {
+  position: absolute;
+  top: 6px;
+  inset-inline-end: 6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(19, 26, 58, 0.08);
+  color: #4A3E36;
+  font-size: 0.95rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+}
+.peeker-close:hover { background: var(--ember-100); color: var(--ember-600); }
+
+/* Cartoon Speech Bubble Tail */
+.peeker-tail {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #FFFDF7;
+  border-bottom: 2.5px solid inherit;
+  border-right: 2.5px solid inherit;
+  border-color: inherit;
+  transform: rotate(45deg);
+}
+
+/* SPOT 1: Peeking out from RIGHT screen edge */
+.peeker-stage[data-spot="peek-right"] {
+  right: -8px;
+  left: auto;
+  top: var(--peek-y, 38%);
+  flex-direction: row;
+  align-items: center;
+  direction: ltr;
+}
+.peeker-stage[data-spot="peek-right"] .peeker-bubble { direction: inherit; }
+.peeker-stage[data-spot="peek-right"] .peeker-char { transform: rotate(-14deg); }
+.peeker-stage[data-spot="peek-right"] .peeker-tail {
+  right: -9px;
+  top: 50%;
+  margin-top: -7px;
+  border-top: 2.5px solid;
+  border-right: 2.5px solid;
+  border-bottom: 0;
+  border-left: 0;
+  border-color: inherit;
+}
+.peeker-stage[data-spot="peek-right"].pop-enter {
+  animation: peekFromRight 480ms cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+}
+@keyframes peekFromRight {
+  0% { opacity: 0; transform: translateX(120px) scale(0.8); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+/* SPOT 2: Peeking out from LEFT screen edge */
+.peeker-stage[data-spot="peek-left"] {
+  left: -8px;
+  right: auto;
+  top: var(--peek-y, 44%);
+  flex-direction: row-reverse;
+  align-items: center;
+  direction: ltr;
+}
+.peeker-stage[data-spot="peek-left"] .peeker-char { transform: rotate(14deg); }
+.peeker-stage[data-spot="peek-left"] .peeker-tail {
+  left: -9px;
+  top: 50%;
+  margin-top: -7px;
+  border-bottom: 2.5px solid;
+  border-left: 2.5px solid;
+  border-top: 0;
+  border-right: 0;
+  border-color: inherit;
+}
+.peeker-stage[data-spot="peek-left"].pop-enter {
+  animation: peekFromLeft 480ms cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+}
+@keyframes peekFromLeft {
+  0% { opacity: 0; transform: translateX(-120px) scale(0.8); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+/* SPOT 3: Popping straight UP from BOTTOM-LEFT */
+.peeker-stage[data-spot="peek-bottom-left"] {
+  left: 10px;
+  right: auto;
+  bottom: 84px;
+  flex-direction: column;
+  align-items: flex-start;
+  direction: ltr;
+}
+.peeker-stage[data-spot="peek-bottom-left"] .peeker-tail {
+  bottom: -9px;
+  left: 34px;
+  border-bottom: 2.5px solid;
+  border-right: 2.5px solid;
+  border-top: 0;
+  border-left: 0;
+  border-color: inherit;
+}
+.peeker-stage[data-spot="peek-bottom-left"].pop-enter {
+  animation: peekFromBottom 480ms cubic-bezier(0.22, 1.38, 0.36, 1) forwards;
+}
+
+/* SPOT 4: Popping straight UP from BOTTOM-RIGHT */
+.peeker-stage[data-spot="peek-bottom-right"] {
+  right: 10px;
+  left: auto;
+  bottom: 84px;
+  flex-direction: column;
+  align-items: flex-end;
+  direction: ltr;
+}
+.peeker-stage[data-spot="peek-bottom-right"] .peeker-tail {
+  bottom: -9px;
+  right: 34px;
+  border-bottom: 2.5px solid;
+  border-right: 2.5px solid;
+  border-top: 0;
+  border-left: 0;
+  border-color: inherit;
+}
+.peeker-stage[data-spot="peek-bottom-right"].pop-enter {
+  animation: peekFromBottom 480ms cubic-bezier(0.22, 1.38, 0.36, 1) forwards;
+}
+
+@keyframes peekFromBottom {
+  0% { opacity: 0; transform: translateY(90px) scale(0.75); }
   100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-.companion-avatar {
-  flex-shrink: 0;
-  width: 72px;
-  height: 72px;
-  display: grid;
-  place-items: center;
-  margin-inline-start: -8px;
-  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4));
-  animation: carpetFloat 2.8s ease-in-out infinite;
+/* SPOT 5: Swooping DOWN from just under TOP Navbar */
+.peeker-stage[data-spot="peek-top"] {
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  flex-direction: column-reverse;
+  align-items: center;
+  direction: ltr;
 }
-.companion-content { flex: 1; min-width: 0; }
-.companion-name {
-  font-size: 0.74rem;
-  font-weight: 900;
-  letter-spacing: 0.04em;
-  color: var(--gold-300);
-  margin-bottom: 2px;
+.peeker-stage[data-spot="peek-top"] .peeker-tail {
+  top: -9px;
+  left: 50%;
+  margin-left: -7px;
+  border-top: 2.5px solid;
+  border-left: 2.5px solid;
+  border-bottom: 0;
+  border-right: 0;
+  border-color: inherit;
 }
-.companion-text {
-  font-size: 0.85rem;
-  line-height: 1.4;
-  color: #FFFDF7;
-  font-weight: 600;
+.peeker-stage[data-spot="peek-top"].pop-enter {
+  animation: peekFromTop 480ms cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
 }
-.companion-close {
-  align-self: flex-start;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 0;
-  background: rgba(255, 255, 255, 0.12);
-  color: #FFFDF7;
-  font-size: 1rem;
-  line-height: 1;
-  flex-shrink: 0;
+@keyframes peekFromTop {
+  0% { opacity: 0; transform: translate(-50%, -80px) scale(0.75); }
+  100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
 }
-.companion-close:hover { background: rgba(255, 255, 255, 0.26); }
+
+/* Preserve proper RTL text alignment inside speech bubble when Arabic is active */
+html[dir="rtl"] .peeker-bubble { direction: rtl; text-align: right; }
+html[dir="ltr"] .peeker-bubble { direction: ltr; text-align: left; }
+
+.peeker-char svg { animation: carpetFloat 2.8s ease-in-out infinite; }
 
 /* Floating Mini Magic Lamp Summon Button */
 .genie-peek-fab {

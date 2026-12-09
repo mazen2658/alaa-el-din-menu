@@ -472,14 +472,15 @@
     </div>
   </div>
 
-  <!-- Floating Interactive Genie / Aladdin / Abu Companion Pop-up -->
-  <aside class="companion-popup" id="companionPopup" hidden role="status" aria-live="polite">
-    <div class="companion-avatar" id="companionAvatar" aria-hidden="true"></div>
-    <div class="companion-content">
-      <div class="companion-name" id="companionName"></div>
-      <div class="companion-text" id="companionText"></div>
+  <!-- Free-Floating Random Edge-Peeking Cartoon Companion + Comic Speech Bubble -->
+  <aside class="peeker-stage" id="companionPopup" hidden role="status" aria-live="polite" data-spot="peek-right">
+    <div class="peeker-bubble" id="companionBubble">
+      <button type="button" class="peeker-close" id="companionCloseBtn" aria-label="Dismiss">×</button>
+      <div class="peeker-name" id="companionName"></div>
+      <div class="peeker-text" id="companionText"></div>
+      <span class="peeker-tail" aria-hidden="true"></span>
     </div>
-    <button type="button" class="companion-close" id="companionCloseBtn" aria-label="Dismiss companion">×</button>
+    <div class="peeker-char" id="companionAvatar" aria-hidden="true"></div>
   </aside>
 
   <!-- Floating Mini Lamp Orb to Summon Genie / Abu / Aladdin Anytime -->
